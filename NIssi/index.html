@@ -36,7 +36,7 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -44,7 +44,7 @@
       background-color: var(--base-60);
       color: var(--text);
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body.menu-open {
@@ -146,6 +146,27 @@
       color: var(--accent-10);
     }
 
+    .nav-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-10);
+      color: var(--surface-60);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.58rem 1.1rem;
+      border-radius: 7px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(179, 135, 40, 0.3);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-cta-link:hover {
+      background-color: var(--accent-10-hover);
+      transform: translateY(-1px);
+    }
+
     .nav-drawer-header {
       display: none;
     }
@@ -153,7 +174,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
       flex-shrink: 0;
     }
 
@@ -234,7 +255,7 @@
 
     .menu-toggle {
       display: none;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       border-radius: 8px;
       width: 42px;
@@ -536,7 +557,6 @@
       flex-direction: column;
     }
 
-    /* Recuadro cuadrado con esquinas curvas (solo imagen) */
     .catalog-image-box {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -566,7 +586,6 @@
       transform: scale(1.04);
     }
 
-    /* Título por fuera del recuadro */
     .catalog-name {
       margin-top: 0.9rem;
       font-family: 'Inter', sans-serif;
@@ -583,7 +602,7 @@
       color: var(--accent-10);
     }
 
-    /* ================= 3. QUIÉNES SOMOS (CENTRADO, FONDO seccionquienes.avif) ================= */
+    /* ================= 3. QUIÉNES SOMOS ================= */
     .about-section {
       position: relative;
       min-height: clamp(480px, 66vh, 640px);
@@ -696,7 +715,7 @@
       min-height: 1.2rem;
     }
 
-    /* ================= 5. FOOTER (CONTACTO + FORMULARIO DE CORREO) ================= */
+    /* ================= 5. FOOTER ================= */
     .site-footer {
       background-color: var(--primary-30-dark);
       color: var(--surface-60);
@@ -821,28 +840,29 @@
 
     /* ================= BOTÓN FLOTANTE DE WHATSAPP (SOLO LOGO REDONDO) ================= */
     .whatsapp-float {
-      position: fixed;
-      right: max(1.15rem, env(safe-area-inset-right));
-      bottom: max(1.15rem, env(safe-area-inset-bottom));
-      z-index: 1200;
+      position: fixed !important;
+      right: max(1.15rem, env(safe-area-inset-right)) !important;
+      bottom: max(1.15rem, env(safe-area-inset-bottom)) !important;
+      z-index: 9999 !important;
       width: 60px;
       height: 60px;
-      display: inline-flex;
+      display: flex !important;
       align-items: center;
       justify-content: center;
       background-color: #25D366;
       color: #FFFFFF;
       text-decoration: none;
       border-radius: 50%;
-      box-shadow: 0 10px 26px rgba(7, 56, 67, 0.34);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 26px rgba(7, 56, 67, 0.36);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transform: translateZ(0);
       transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .whatsapp-float:hover {
       background-color: #1EBE5D;
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 14px 30px rgba(7, 56, 67, 0.42);
+      transform: translateY(-3px) scale(1.04) translateZ(0);
+      box-shadow: 0 14px 30px rgba(7, 56, 67, 0.44);
     }
 
     .whatsapp-float svg {
@@ -875,7 +895,7 @@
         align-items: flex-start;
         justify-content: flex-start;
         padding: 1.35rem 1.35rem 2rem;
-        gap: 0.35rem;
+        gap: 0.4rem;
         box-shadow: 12px 0 32px rgba(0, 0, 0, 0.32);
         transform: translateX(-100%);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -934,6 +954,13 @@
       .nav-link:hover {
         color: #E5C26B;
       }
+
+      .nav-cta-link {
+        width: 100%;
+        margin-top: 0.65rem;
+        padding: 0.82rem 1rem;
+        font-size: 0.96rem;
+      }
     }
 
     @media (max-width: 900px) {
@@ -957,22 +984,18 @@
     @media (max-width: 600px) {
       .brand-logo {
         height: 54px;
-        max-width: 168px;
+        max-width: 175px;
       }
       .nav-actions {
         gap: 0.45rem;
       }
       .lang-switch {
-        font-size: 0.75rem;
-        gap: 0.15rem;
+        font-size: 0.78rem;
+        gap: 0.2rem;
       }
       .lang-btn {
-        font-size: 0.75rem;
-        padding: 0.15rem;
-      }
-      .btn-cta {
-        padding: 0.52rem 0.75rem;
         font-size: 0.78rem;
+        padding: 0.15rem;
       }
       .hero-overlay {
         padding: 6.75rem 1.15rem 3.25rem;
@@ -1010,8 +1033,8 @@
         padding: 1.2rem;
       }
       .whatsapp-float {
-        right: max(1rem, env(safe-area-inset-right));
-        bottom: max(1rem, env(safe-area-inset-bottom));
+        right: max(1rem, env(safe-area-inset-right)) !important;
+        bottom: max(1rem, env(safe-area-inset-bottom)) !important;
         width: 56px;
         height: 56px;
       }
@@ -1046,8 +1069,12 @@
           </li>
           <li><a href="#catalogos" class="nav-link" data-es="Catálogos" data-en="Catalogs">Catálogos</a></li>
           <li><a href="#quienes-somos" class="nav-link" data-es="Quiénes Somos" data-en="About Us">Quiénes Somos</a></li>
-          <li><a href="#cotizacion" class="nav-link" data-es="Cotización" data-en="Quote">Cotización</a></li>
           <li><a href="#contacto" class="nav-link" data-es="Contacto" data-en="Contact">Contacto</a></li>
+          <li>
+            <a href="#cotizacion" class="nav-cta-link" data-es="Solicitar Cotización" data-en="Request Quote">
+              Solicitar Cotización
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -1057,8 +1084,6 @@
           <span>|</span>
           <button type="button" class="lang-btn active" id="btnEs" onclick="setLang('es')">ES</button>
         </div>
-
-        <a href="#cotizacion" class="btn-cta" data-es="Cotizar" data-en="Quote">Cotizar</a>
       </div>
     </div>
   </header>
@@ -1257,192 +1282,4 @@
       <div>
         <div class="footer-brand-name">Nelly Lobo Q.</div>
         <div class="footer-role" data-es="Gerente General" data-en="General Manager">Gerente General</div>
-        <p class="footer-company" data-es="SERVICIOS PROFESIONALES NISSI E HIJOS, S.A. • Importación y distribución de equipo médico en Costa Rica." data-en="SERVICIOS PROFESIONALES NISSI E HIJOS, S.A. • Medical equipment import & distribution in Costa Rica.">
-          SERVICIOS PROFESIONALES NISSI E HIJOS, S.A. • Importación y distribución de equipo médico en Costa Rica.
-        </p>
-
-        <h3 class="footer-heading" data-es="Contacto Directo" data-en="Direct Contact">Contacto Directo</h3>
-        <ul class="footer-contact-list">
-          <li>
-            <a href="https://wa.me/50647062000" target="_blank" rel="noopener noreferrer">
-              WhatsApp: +506 47062000
-            </a>
-          </li>
-          <li>
-            <a href="https://wa.me/50684314545" target="_blank" rel="noopener noreferrer">
-              WhatsApp: +506 84314545
-            </a>
-          </li>
-          <li>
-            <a href="mailto:nellylobo@nissiehijos.com">nellylobo@nissiehijos.com</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-mail-box">
-        <h3 class="footer-heading" data-es="Enviar Correo" data-en="Send Email">Enviar Correo</h3>
-        <form class="footer-mail-form" id="footerMailForm">
-          <input type="text" id="mailNombre" placeholder="Nombre / Name" required />
-          <input type="email" id="mailCorreo" placeholder="Correo / Email" required />
-          <textarea id="mailMensaje" placeholder="Mensaje / Message" required></textarea>
-          <button type="submit" class="btn-cta" data-es="Enviar Correo" data-en="Send Email">
-            Enviar Correo
-          </button>
-          <div class="footer-mail-status" id="footerMailStatus"></div>
-        </form>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span data-es="© 2026 Nissi e Hijos. Todos los derechos reservados." data-en="© 2026 Nissi e Hijos. All rights reserved.">
-        © 2026 Nissi e Hijos. Todos los derechos reservados.
-      </span>
-      <span>nellylobo@nissiehijos.com</span>
-    </div>
-  </footer>
-
-  <!-- ================= BOTÓN FLOTANTE WHATSAPP (SOLO LOGO) ================= -->
-  <a
-    href="https://wa.me/50684314545"
-    class="whatsapp-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp 84314545"
-    title="WhatsApp 84314545"
-  >
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.53.73 4.96 2.11 7.05L3.65 28.4l5.5-1.44A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.16 0-4.26-.58-6.09-1.68l-.44-.26-3.26.86.87-3.18-.29-.46A10.75 10.75 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8S26.8 10.04 26.8 16 21.96 26.8 16 26.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.11 1.31 3.33.16.22 2.26 3.45 5.48 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z" />
-    </svg>
-  </a>
-
-  <script>
-    // Menú móvil lateral (izquierda -> derecha)
-    const menuToggle = document.getElementById('menuToggle');
-    const menuClose = document.getElementById('menuClose');
-    const navMenu = document.getElementById('navMenu');
-    const navBackdrop = document.getElementById('navBackdrop');
-
-    function setMenuState(open) {
-      navMenu.classList.toggle('open', open);
-      navBackdrop.classList.toggle('open', open);
-      document.body.classList.toggle('menu-open', open);
-      menuToggle.setAttribute('aria-expanded', String(open));
-    }
-
-    menuToggle.addEventListener('click', () => setMenuState(!navMenu.classList.contains('open')));
-    menuClose.addEventListener('click', () => setMenuState(false));
-    navBackdrop.addEventListener('click', () => setMenuState(false));
-
-    navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMenuState(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
-        setMenuState(false);
-      }
-    });
-
-    // Cambio de idioma Español / Inglés (conservando cursiva editorial)
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.title = lang === 'en'
-        ? 'Nissi e Hijos | Medical Equipment Importer in Costa Rica'
-        : 'Nissi e Hijos | Importadora de Equipo Médico en Costa Rica';
-
-      document.getElementById('btnEs').classList.toggle('active', lang === 'es');
-      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-
-      document.querySelectorAll('[data-es][data-en]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${lang}`);
-      });
-
-      document.getElementById('heroTitle').innerHTML = lang === 'en'
-        ? 'Equipment That <span class="italic-accent">Builds Your Clinic</span>'
-        : 'Equipamiento Que <span class="italic-accent">Respalda su Clínica</span>';
-
-      document.getElementById('catalogsTitle').innerHTML = lang === 'en'
-        ? 'Our <span class="italic-accent">Catalogs</span>'
-        : 'Nuestros <span class="italic-accent">Catálogos</span>';
-
-      document.getElementById('aboutTitle').innerHTML = lang === 'en'
-        ? 'About <span class="italic-accent">Us</span>'
-        : 'Quiénes <span class="italic-accent">Somos</span>';
-    }
-
-    // Presentación con difuminación (sala -> clinica -> insumos -> biomedico)
-    const slides = document.querySelectorAll('.hero-slide');
-    const dots = document.querySelectorAll('.hero-dot');
-    let currentSlide = 0;
-    let slideTimer;
-
-    function showSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
-    }
-
-    function startSlideshow() {
-      clearInterval(slideTimer);
-      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5500);
-    }
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        showSlide(Number(dot.dataset.slide));
-        startSlideshow();
-      });
-    });
-
-    startSlideshow();
-
-    // Controles del carrusel de catálogos
-    const catalogTrack = document.getElementById('catalogTrack');
-    const carouselPrev = document.getElementById('carouselPrev');
-    const carouselNext = document.getElementById('carouselNext');
-
-    function scrollCatalogs(direction) {
-      const card = catalogTrack.querySelector('.catalog-item');
-      const step = card ? card.offsetWidth + 24 : 300;
-      catalogTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-
-    carouselPrev.addEventListener('click', () => scrollCatalogs(-1));
-    carouselNext.addEventListener('click', () => scrollCatalogs(1));
-
-    // Formulario de cotización
-    const quoteForm = document.getElementById('quoteForm');
-    const quoteStatus = document.getElementById('quoteStatus');
-
-    quoteForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const currentLang = document.documentElement.lang || 'es';
-      quoteStatus.textContent = currentLang === 'en'
-        ? 'Request registered locally. Connect this form to your email, CRM, or WhatsApp backend.'
-        : 'Solicitud registrada localmente. Conecta este formulario a tu correo, CRM o WhatsApp.';
-      quoteForm.reset();
-    });
-
-    // Formulario de correo en el footer (abre cliente de correo hacia nellylobo@nissiehijos.com)
-    const footerMailForm = document.getElementById('footerMailForm');
-    const footerMailStatus = document.getElementById('footerMailStatus');
-
-    footerMailForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById('mailNombre').value.trim();
-      const correo = document.getElementById('mailCorreo').value.trim();
-      const mensaje = document.getElementById('mailMensaje').value.trim();
-      const currentLang = document.documentElement.lang || 'es';
-
-      const subject = encodeURIComponent(`Consulta web - ${nombre}`);
-      const body = encodeURIComponent(`Nombre: ${nombre}\nCorreo: ${correo}\n\nMensaje:\n${mensaje}`);
-      window.location.href = `mailto:nellylobo@nissiehijos.com?subject=${subject}&body=${body}`;
-
-      footerMailStatus.textContent = currentLang === 'en'
-        ? 'Opening your email app addressed to nellylobo@nissiehijos.com...'
-        : 'Abriendo tu correo dirigido a nellylobo@nissiehijos.com...';
-      footerMailForm.reset();
-    });
-  </script>
-</body>
-</html>
+        <p class="footer-company" data-es="SERVICIOS PROFESIONALES NISSI E HIJOS, S.A. • Importación y distribución de equipo médico en Costa Rica." data-en="SERVICIOS PROFESIONALES NISSI E HIJOS, S.
