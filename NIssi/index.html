@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Nissi e Hijos | Importadora de Equipo Médico en Costa Rica</title>
   <meta
     name="description"
@@ -36,6 +36,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -43,6 +44,11 @@
       background-color: var(--base-60);
       color: var(--text);
       line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
     }
 
     /* Accesibilidad / SEO sin duplicar el logo */
@@ -58,7 +64,7 @@
       border: 0;
     }
 
-    /* ================= NAVBAR (INTACTO) ================= */
+    /* ================= NAVBAR ================= */
     .navbar {
       position: absolute;
       top: 0;
@@ -98,6 +104,13 @@
       gap: 1.25rem;
     }
 
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -131,6 +144,10 @@
 
     .nav-link:hover {
       color: var(--accent-10);
+    }
+
+    .nav-drawer-header {
+      display: none;
     }
 
     .nav-actions {
@@ -217,11 +234,31 @@
 
     .menu-toggle {
       display: none;
-      background: none;
-      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       color: var(--primary-30);
-      font-size: 1.6rem;
+      font-size: 1.35rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 56, 67, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 1090;
+    }
+
+    .nav-backdrop.open {
+      display: block;
     }
 
     /* ================= FORMATO TIPOGRÁFICO EDITORIAL (HERO + QUIÉNES SOMOS) ================= */
@@ -771,7 +808,7 @@
     .footer-bottom {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 1.15rem 1.5rem 1.75rem;
+      padding: 1.15rem 1.5rem 2.25rem;
       border-top: 1px solid rgba(199, 220, 224, 0.18);
       display: flex;
       flex-wrap: wrap;
@@ -785,8 +822,8 @@
     /* ================= BOTÓN FLOTANTE DE WHATSAPP (SOLO LOGO REDONDO) ================= */
     .whatsapp-float {
       position: fixed;
-      right: 1.35rem;
-      bottom: 1.35rem;
+      right: max(1.15rem, env(safe-area-inset-right));
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
       z-index: 1200;
       width: 60px;
       height: 60px;
@@ -815,29 +852,87 @@
       fill: currentColor;
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= RESPONSIVE & DRAWER LATERAL IZQUIERDO ================= */
     @media (max-width: 1120px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-container {
+        padding: 0.45rem 1rem;
+        gap: 0.65rem;
+      }
+
       .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
+        position: fixed;
+        top: 0;
         left: 0;
-        right: 0;
-        background-color: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(8px);
+        bottom: 0;
+        width: min(300px, 82vw);
+        height: 100dvh;
+        background-color: var(--primary-30-dark);
         flex-direction: column;
         align-items: flex-start;
-        padding: 1.25rem 1.5rem;
-        gap: 1rem;
-        box-shadow: 0 8px 18px rgba(10, 77, 92, 0.12);
+        justify-content: flex-start;
+        padding: 1.35rem 1.35rem 2rem;
+        gap: 0.35rem;
+        box-shadow: 12px 0 32px rgba(0, 0, 0, 0.32);
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 1150;
+        overflow-y: auto;
       }
 
       .nav-menu.open {
-        display: flex;
+        transform: translateX(0);
       }
 
-      .menu-toggle {
+      .nav-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding-bottom: 1rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(199, 220, 224, 0.22);
+      }
+
+      .nav-drawer-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.15rem;
+        color: #E5C26B;
+      }
+
+      .nav-drawer-close {
+        background: none;
+        border: 1px solid rgba(199, 220, 224, 0.35);
+        color: var(--surface-60);
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        font-size: 1.35rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-menu li {
+        width: 100%;
+      }
+
+      .nav-link {
         display: block;
+        width: 100%;
+        padding: 0.75rem 0.25rem;
+        color: var(--surface-60);
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(199, 220, 224, 0.12);
+      }
+
+      .nav-link:hover {
+        color: #E5C26B;
       }
     }
 
@@ -861,22 +956,62 @@
 
     @media (max-width: 600px) {
       .brand-logo {
-        height: 65px;
-        max-width: 288px;
+        height: 54px;
+        max-width: 168px;
+      }
+      .nav-actions {
+        gap: 0.45rem;
+      }
+      .lang-switch {
+        font-size: 0.75rem;
+        gap: 0.15rem;
+      }
+      .lang-btn {
+        font-size: 0.75rem;
+        padding: 0.15rem;
       }
       .btn-cta {
-        padding: 0.56rem 0.9rem;
-        font-size: 0.82rem;
+        padding: 0.52rem 0.75rem;
+        font-size: 0.78rem;
       }
       .hero-overlay {
-        padding: 8.5rem 1.5rem 4rem;
+        padding: 6.75rem 1.15rem 3.25rem;
+      }
+      .editorial-kicker {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+      }
+      .editorial-kicker::after,
+      .editorial-kicker--centered::before {
+        width: 24px;
+      }
+      .hero-dots {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .catalogs-section {
+        padding: 3rem 0;
+      }
+      .catalogs-header {
+        flex-direction: column;
+        align-items: flex-start;
       }
       .catalog-item {
-        flex: 0 0 220px;
+        flex: 0 0 230px;
+      }
+      .quote-box {
+        padding: 1.4rem;
+      }
+      .footer-container {
+        padding: 2.5rem 1.15rem 1.75rem;
+      }
+      .footer-mail-box {
+        padding: 1.2rem;
       }
       .whatsapp-float {
-        right: 1rem;
-        bottom: 1rem;
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
         width: 56px;
         height: 56px;
       }
@@ -888,19 +1023,27 @@
   <!-- ================= NAV BAR ================= -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#inicio" class="brand">
-        <img
-          src="imagenes/nissilogo_nbg.avif"
-          alt="Nissi e Hijos - Importadora de Equipo Médico"
-          class="brand-logo"
-        />
-        <h1 class="sr-only" data-es="Nissi e Hijos — Importadora de Equipo Médico" data-en="Nissi e Hijos — Medical Equipment Importer">
-          Nissi e Hijos — Importadora de Equipo Médico
-        </h1>
-      </a>
+      <div class="nav-left">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
 
-      <nav>
+        <a href="#inicio" class="brand">
+          <img
+            src="imagenes/nissilogo_nbg.avif"
+            alt="Nissi e Hijos - Importadora de Equipo Médico"
+            class="brand-logo"
+          />
+          <h1 class="sr-only" data-es="Nissi e Hijos — Importadora de Equipo Médico" data-en="Nissi e Hijos — Medical Equipment Importer">
+            Nissi e Hijos — Importadora de Equipo Médico
+          </h1>
+        </a>
+      </div>
+
+      <nav aria-label="Navegación principal">
         <ul class="nav-menu" id="navMenu">
+          <li class="nav-drawer-header">
+            <span class="nav-drawer-title">Nissi e Hijos</span>
+            <button type="button" class="nav-drawer-close" id="menuClose" aria-label="Cerrar menú">&times;</button>
+          </li>
           <li><a href="#catalogos" class="nav-link" data-es="Catálogos" data-en="Catalogs">Catálogos</a></li>
           <li><a href="#quienes-somos" class="nav-link" data-es="Quiénes Somos" data-en="About Us">Quiénes Somos</a></li>
           <li><a href="#cotizacion" class="nav-link" data-es="Cotización" data-en="Quote">Cotización</a></li>
@@ -910,17 +1053,17 @@
 
       <div class="nav-actions">
         <div class="lang-switch" aria-label="Cambio de idioma">
-          <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">Inglés</button>
+          <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
           <span>|</span>
-          <button type="button" class="lang-btn active" id="btnEs" onclick="setLang('es')">Español</button>
+          <button type="button" class="lang-btn active" id="btnEs" onclick="setLang('es')">ES</button>
         </div>
 
-        <a href="#cotizacion" class="btn-cta" data-es="Solicitar Cotización" data-en="Request Quote">Solicitar Cotización</a>
-
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">&#9776;</button>
+        <a href="#cotizacion" class="btn-cta" data-es="Cotizar" data-en="Quote">Cotizar</a>
       </div>
     </div>
   </header>
+
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <!-- ================= 1. HERO SECTION (FULL-BLEED FADE) ================= -->
   <section class="hero" id="inicio" aria-label="Presentación de áreas médicas">
@@ -1139,23 +1282,9 @@
       <div class="footer-mail-box">
         <h3 class="footer-heading" data-es="Enviar Correo" data-en="Send Email">Enviar Correo</h3>
         <form class="footer-mail-form" id="footerMailForm">
-          <input
-            type="text"
-            id="mailNombre"
-            placeholder="Nombre / Name"
-            required
-          />
-          <input
-            type="email"
-            id="mailCorreo"
-            placeholder="Correo / Email"
-            required
-          />
-          <textarea
-            id="mailMensaje"
-            placeholder="Mensaje / Message"
-            required
-          ></textarea>
+          <input type="text" id="mailNombre" placeholder="Nombre / Name" required />
+          <input type="email" id="mailCorreo" placeholder="Correo / Email" required />
+          <textarea id="mailMensaje" placeholder="Mensaje / Message" required></textarea>
           <button type="submit" class="btn-cta" data-es="Enviar Correo" data-en="Send Email">
             Enviar Correo
           </button>
@@ -1187,16 +1316,31 @@
   </a>
 
   <script>
-    // Menú móvil
+    // Menú móvil lateral (izquierda -> derecha)
     const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
     const navMenu = document.getElementById('navMenu');
+    const navBackdrop = document.getElementById('navBackdrop');
 
-    menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
+    function setMenuState(open) {
+      navMenu.classList.toggle('open', open);
+      navBackdrop.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    menuToggle.addEventListener('click', () => setMenuState(!navMenu.classList.contains('open')));
+    menuClose.addEventListener('click', () => setMenuState(false));
+    navBackdrop.addEventListener('click', () => setMenuState(false));
 
     navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navMenu.classList.remove('open'));
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        setMenuState(false);
+      }
     });
 
     // Cambio de idioma Español / Inglés (conservando cursiva editorial)
